@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds newtube.org. Standard library only, so it runs anywhere Python 3.9+ does.
+"""Builds github.com/bsolutionrd/BlackTube. Standard library only, so it runs anywhere Python 3.9+ does.
 
     python3 website/build.py              # writes website/_site/
     python3 website/build.py --out DIR    # writes DIR instead
@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
-SITE = "https://newtube.org"
+SITE = "https://github.com/bsolutionrd/BlackTube"
 LANGS = ("en", "es")
 PAGES = ("index", "download", "trust", "faq")
 REPO = "aleixrodriala/newtube"
@@ -84,7 +84,7 @@ def release_ctx(lang, rel):
     for abi in ABIS:
         key = abi.replace("-", "_")
         ctx["apk_url_" + key], ctx["apk_size_" + key] = RELEASES_URL, ""
-        ctx["apk_name_" + key] = "NewTube_&lt;version&gt;_%s.apk" % abi
+        ctx["apk_name_" + key] = "BlackTube_&lt;version&gt;_%s.apk" % abi
     if not rel:
         return ctx
     d = datetime.strptime(rel["date"][:10], "%Y-%m-%d")
@@ -132,8 +132,8 @@ def json_ld(lang, strings):
     data = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "NewTube",
-        "alternateName": "NewTube for Android",
+        "name": "BlackTube",
+        "alternateName": "BlackTube for Android",
         "description": strings["ld_description"],
         "inLanguage": lang,
         "applicationCategory": "MultimediaApplication",
@@ -141,8 +141,8 @@ def json_ld(lang, strings):
         "operatingSystem": "Android 7.0 or newer",
         "softwareRequirements": "Android 7.0 or newer; no Google Play Services needed",
         "url": SITE + page_path(lang, "index"),
-        "downloadUrl": "https://github.com/aleixrodriala/newtube/releases/latest",
-        "codeRepository": "https://github.com/aleixrodriala/newtube",
+        "downloadUrl": "https://github.com/bsolutionrd/BlackTube/releases/latest",
+        "codeRepository": "https://github.com/bsolutionrd/BlackTube",
         "image": SITE + "/assets/icon-512.png",
         "screenshot": [SITE + "/assets/screens/watch-720.webp", SITE + "/assets/screens/downloads-720.webp"],
         "license": "https://opensource.org/licenses/MIT",

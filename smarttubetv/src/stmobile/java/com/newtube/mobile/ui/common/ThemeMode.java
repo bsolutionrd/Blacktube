@@ -80,15 +80,15 @@ public final class ThemeMode {
 
     /**
      * Startup, before any screen exists. The first run of a version with this setting picks its
-     * default: System default for a new install, Dark for an install upgrading from the dark-only
-     * app, so nobody's app changes colour on update.
+     * default: Dark for every install (BlackTube brand: black first, flat). The user can still
+     * pick System default or Light in Settings &gt; User interface &gt; Theme.
      *
      * @param existingInstall this install ran an earlier version (see {@link #isExistingInstall})
      */
     public static void init(@NonNull Application app, boolean existingInstall) {
         SharedPreferences prefs = prefs(app);
         if (!prefs.contains(KEY_MODE)) {
-            int initial = existingInstall ? DARK : SYSTEM;
+            int initial = DARK;
             prefs.edit().putInt(KEY_MODE, initial).apply();
             NetPath.log("theme default mode=" + name(initial) + " existing=" + (existingInstall ? "y" : "n"));
         }

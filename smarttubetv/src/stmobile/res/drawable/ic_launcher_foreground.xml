@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  NewTube adaptive-icon foreground (stmobile flavor).
+  BlackTube adaptive-icon foreground (stmobile flavor).
 
-  The NewTube "arch" mark: a lowercase-n arch (which also reads as a
-  tunnel/tube), white, optically centred inside the 66x66 adaptive safe zone (nudged 2 units up: the arch is bottom-heavy, so geometric centring reads low)
-  (viewport 108, safe area ~21..87) so no launcher mask clips it.
-  The stroke matches the fill and only softens the corners.
-  Deliberately NOT a play triangle — see docs/gtm + legal notes.
+  The BlackTube disc: a red ring with a red play triangle in the centre,
+  on transparency (the background layer is pure black). Drawn to match the
+  chosen E logo. The ring bleeds to the frame like the logo; the launcher
+  applies its own mask (circle / rounded square / squircle) on top.
+  Viewport 108, ring centred at 54,54, radius 40.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -14,10 +14,11 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FFFFFF"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="5"
-        android:strokeLineJoin="round"
-        android:strokeLineCap="round"
-        android:pathData="M32,76 L32,53 A22,22 0 0 1 76,53 L76,76 L63,76 L63,53 A9,9 0 0 0 45,53 L45,76 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#FF0000"
+        android:strokeWidth="6"
+        android:pathData="M14,54 A40,40 0 1,1 94,54 A40,40 0 1,1 14,54 Z" />
+    <path
+        android:fillColor="#FF0000"
+        android:pathData="M44,38 L44,70 L74,54 Z" />
 </vector>
